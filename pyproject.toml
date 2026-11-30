@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-leaderboards"
+version = "1.0.0"
+description = "Лідерборди на спавні: баланс, вбивства гравців, арена"
+requires-python = ">=3.10"
+dependencies = ["endstone>=0.11.0"]
+
+[project.entry-points.endstone]
+leaderboards = "endstone_leaderboards:LeaderboardsPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_leaderboards"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/endstone_leaderboards/lang.json" = "endstone_leaderboards/lang.json"
